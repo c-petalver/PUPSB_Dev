@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    Options +FollowSymLinks
+    RewriteEngine On
+
+    # Handle storage files first
+    RewriteCond %{REQUEST_URI} ^/storage/(.*)
+    RewriteRule ^storage/(.*)$ public/storage/$1 [L]
+
+    # Handle other routes
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Allow file downloads
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|doc|docx|xls|xlsx)$">
+    Order Allow,Deny
+    Allow from all
+    Satisfy Any
+</FilesMatch>
+
+# DO NOT REMOVE THIS LINE AND THE LINES BELOW IPALLOWID:PdPJZy1M2x
+allow from 192.168.56.1
+# DO NOT REMOVE THIS LINE AND THE LINES ABOVE PdPJZy1M2x:IPALLOWID
