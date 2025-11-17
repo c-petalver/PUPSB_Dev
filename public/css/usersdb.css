@@ -1,0 +1,68 @@
+/* usersdb.css – extracted from your inline <style> */
+
+.bg-primary,
+.btn-primary {
+  background-color: maroon !important;
+  border-color: maroon !important;
+}
+
+.card,
+.card-header,
+.table,
+.modal-content {
+  border-color: #D97706 !important;
+}
+
+.table th,
+.table td {
+  border-color: #D97706 !important;
+}
+
+.btn-secondary {
+  background-color: #D97706 !important;
+  border-color: #D97706 !important;
+  color: #fff !important;
+}
+
+.btn-close {
+  filter: invert(0.5) sepia(1) saturate(5) hue-rotate(10deg);
+}
+
+/* Registration Modal custom styles */
+.registration-card {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.left-section {
+  background-color: #800000;
+  color: white;
+  padding: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.right-section {
+  flex: 1;
+  padding: 3rem;
+  background-color: #fff;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.btn-maroon {
+  background-color: #800000;
+  color: white;
+  font-size: 1.2rem;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+.btn-maroon:hover {
+  background-color: #640000;
+}

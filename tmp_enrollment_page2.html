@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="rx7kIp7fEtMQ6DUCiagbcr4o3NdZBGtLyFVpi8HZ">
+    <title>Capstone</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js for interactivity -->
+    <script src="//unpkg.com/alpinejs" defer></script>
+
+    <style>
+        :root {
+            --maroon: #800000;
+            --maroon-light: #a03030;
+        }
+
+        [x-cloak] { display: none !important; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .logo-title h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: maroon;
+            margin: 0;
+        }
+
+        .logo-title p {
+            font-size: 1rem;
+            color: maroon;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .logo-title h1 {
+                font-size: 1.25rem;
+            }
+            
+            .logo-title p {
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+
+<!-- Header -->
+<header class="bg-white shadow w-full">
+    <div class="w-full flex flex-col md:flex-row items-start md:items-center p-4 gap-2 md:gap-0">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 pl-4">
+            <a href="http://127.0.0.1:8000/home" aria-label="PUP Main Page">
+                <img src="http://127.0.0.1:8000/images/puplogo.png" alt="PUP Logo" class="h-14 w-auto max-w-full" />
+            </a>
+            <div class="logo-title leading-tight text-left">
+                <h1 class="text-base sm:text-xl md:text-2xl">Polytechnic University of the Philippines</h1>
+                <p class="text-sm sm:text-base">Statistical Bulletin</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="sticky top-0 bg-red-800 text-white w-full shadow-md z-50" x-data="{ mobileOpen: false }">
+  <div class="w-full flex items-center justify-between px-4 py-3 relative">
+      <!-- Hamburger button (mobile) -->
+      <button @click="mobileOpen = !mobileOpen" class="md:hidden flex items-center px-2 py-1 border rounded text-white border-white focus:outline-none" :aria-expanded="mobileOpen ? 'true' : 'false'" aria-label="Toggle navigation">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      
+      <!-- Spacer to push nav links to the right -->
+      <div class="hidden md:flex flex-1"></div>
+      
+      <!-- Nav links (Desktop) -->
+      <div class="hidden md:flex flex-row items-center gap-4 text-sm font-semibold pr-4">
+        <a href="http://127.0.0.1:8000/home" class="hover:text-gray-300 transition text-center">Home</a>
+        
+        <!-- Quick Access Buttons -->
+        <a href="http://127.0.0.1:8000/enrollmentdata" class="hover:text-gray-300 transition text-center">Enrollment</a>
+        <a href="http://127.0.0.1:8000/graduationdata" class="hover:text-gray-300 transition text-center">Graduate</a>
+        <a href="http://127.0.0.1:8000/genderdata" class="hover:text-gray-300 transition text-center">Gender</a>
+      </div>
+      
+      <!-- Mobile menu dropdown -->
+      <div x-show="mobileOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" x-transition:leave="transition ease-in duration-100" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95" class="absolute right-0 top-full w-64 bg-red-800 text-white rounded-b-lg shadow-lg flex flex-col gap-2 py-3 px-4 z-40 md:hidden items-end text-right">
+        <a href="http://127.0.0.1:8000/home" class="hover:text-gray-300 transition text-left py-2">Home</a>
+        
+        <!-- Quick Access Buttons -->
+        <a href="http://127.0.0.1:8000/enrollmentdata" class="hover:text-gray-300 transition text-left py-2">Enrollment</a>
+        <a href="http://127.0.0.1:8000/graduationdata" class="hover:text-gray-300 transition text-left py-2">Graduate</a>
+        <a href="http://127.0.0.1:8000/genderdata" class="hover:text-gray-300 transition text-left py-2">Gender</a>
+      </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<main id="hero-section" class="flex-grow w-full px-2 sm:px-4 md:px-6 py-6 md:py-8">
+    <link rel="stylesheet" href="http://127.0.0.1:8000/css/enrollmentdata.css">
+
+<h1 class="page-title">
+  Enrollment Statistical Datasets
+  <small class="page-count-small">
+    (22 datasets found)
+  </small>
+</h1>
+
+<!-- Step-by-step navigation -->
+
+<div class="step-navigation">
+  <a href="http://127.0.0.1:8000/enrollmentdata"
+     class="active">
+    Step 1: Select Dataset
+  </a>
+
+    <a href="#" 
+     class="disabled-step"
+     class="disabled-step" >
+    Step 2: Select Variable
+  </a>
+
+ <a href="#"
+     class="disabled-step"
+     class="disabled-step" >
+    Step 3: Show Output
+  </a>
+</div>
+
+<!-- Search and Filter Section -->
+<div class="search-section">
+
+  
+  <!-- Filter Section - Always Visible -->
+  <div class="filter-section">
+    <!-- Active Filters Display -->
+        
+    <form action="http://127.0.0.1:8000/enrollmentdata" method="GET" id="filterForm">
+      <!-- Preserve existing search parameter -->
+            
+      <div class="filter-controls-row">
+        <div class="filter-dropdown-wrapper">
+          <label for="schoolYearDropdown" class="filter-label">School Year:</label>
+          <select name="school_years" id="schoolYearDropdown" class="filter-dropdown">
+            <option value="">All School Years</option>
+                          <option value="30" >
+                2025-2026
+              </option>
+                          <option value="29" >
+                2024-2025
+              </option>
+                          <option value="28" >
+                2023-2024
+              </option>
+                          <option value="27" >
+                2022-2023
+              </option>
+                          <option value="23" >
+                2021-2022
+              </option>
+                          <option value="24" >
+                2020-2021
+              </option>
+                          <option value="26" >
+                2019-2020
+              </option>
+                          <option value="25" >
+                2018-2019
+              </option>
+                          <option value="22" >
+                2017-2018
+              </option>
+                          <option value="21" >
+                2016-2017
+              </option>
+                          <option value="20" >
+                2015-2016
+              </option>
+                          <option value="19" >
+                2014-2015
+              </option>
+                          <option value="32" >
+                2013-2014
+              </option>
+                      </select>
+        </div>
+        <div class="filter-dropdown-wrapper">
+          <label for="semesterDropdown" class="filter-label">Semester:</label>
+          <select name="semesters" id="semesterDropdown" class="filter-dropdown">
+            <option value="">All Semesters</option>
+                          <option value="3" >
+                1st
+              </option>
+                          <option value="4" >
+                2nd
+              </option>
+                          <option value="5" >
+                3rd
+              </option>
+                          <option value="6" >
+                Summer
+              </option>
+                      </select>
+        </div>
+        
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<!-- Dataset Table with Multi-Select (Checkbox UI) -->
+<form id="dataset-select-form" method="GET" action="http://127.0.0.1:8000/enrollmentdata/variable">
+  <div class="dataset-container">
+    <div class="datasets-header">
+      <div class="datasets-title">Datasets</div>
+      <div class="search-wrapper">
+        <input type="text" id="dataset-search" placeholder="Search datasets..." autocomplete="off" value="" />
+        <button type="button" id="clear-search-btn" title="Clear search">
+          ×
+        </button>
+      </div>
+    </div>
+    <div class="variable-box no-padding">
+      <div class="selection-box flat">
+        
+        <table id="dataset-table">
+          <thead>
+            <tr>
+              <th class="select-header">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="select-all-datasets">
+                  <span id="select-all-label">Select All</span>
+                </label>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="dataset-table-body">
+                                          <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="153"></td>
+                  <td>2024-2025</td>
+                  <td>1st</td>
+                  <td>Taguig</td>
+                  <td>Demo-Taguig.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="98"></td>
+                  <td>2022-2023</td>
+                  <td>2nd</td>
+                  <td>Alfonso, Cavite</td>
+                  <td>AlfonsoCaviteTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="80"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Alfonso, Cavite</td>
+                  <td>AlfonsoCaviteTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="82"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Bansud, Oriental Mindoro</td>
+                  <td>BansudOrientalMindoroTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="81"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Binan, Laguna</td>
+                  <td>BinanLagunaTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="83"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Cabiao, Nueva Ecija</td>
+                  <td>CabiaoNuevaEcijaTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="84"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Calauan, Laguna</td>
+                  <td>CalauanLagunaTestDemo2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="85"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>General Luna, Quezon</td>
+                  <td>GeneralLunaQuezonTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="86"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Lopez, Quezon</td>
+                  <td>LopezQuezonTestDemo2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="87"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Maragondon, Cavite</td>
+                  <td>MaragondonCaviteTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="88"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Mariveles, Bataan</td>
+                  <td>MarivelesBataanTestDemo-2021-2022.xlsx</td>
+                </tr>
+                              <tr class="selection-item">
+                  <td class="table-td-center"><input type="checkbox" class="dataset-checkbox" name="dataset_ids[]" value="89"></td>
+                  <td>2021-2022</td>
+                  <td>1st</td>
+                  <td>Mulanay, Quezon</td>
+                  <td>MulanayQuezonTestDemo-2021-2022.xlsx</td>
+                </tr>
+                                    </tbody>
+        </table>
+      </div>
+      <!-- Pagination Controls -->
+      <div class="d-flex justify-content-center mt-4" id="dataset-pagination">
+        <nav role="navigation" aria-label="Pagination Navigation" class="flex items-center justify-between">
+        <div class="flex justify-between flex-1 sm:hidden">
+                            <span class="relative inline-flex items-center px-4 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default leading-5 rounded-md dark:text-gray-600 dark:bg-gray-800 dark:border-gray-600">
+                    &laquo; Previous
+                </span>
+            
+                            <a href="http://127.0.0.1:8000/enrollmentdata?page=2" class="relative inline-flex items-center px-4 py-2 ml-3 text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-500 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300">
+                    Next &raquo;
+                </a>
+                    </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-400">
+                    Showing
+                                            <span class="font-medium">1</span>
+                        to
+                        <span class="font-medium">12</span>
+                                        of
+                    <span class="font-medium">22</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="relative z-0 inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+                    
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">
+                            <span class="relative inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default rounded-l-md leading-5 dark:bg-gray-800 dark:border-gray-600" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </span>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <span aria-current="page">
+                                        <span class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-default leading-5 dark:bg-gray-800 dark:border-gray-600">1</span>
+                                    </span>
+                                                                                                                                <a href="http://127.0.0.1:8000/enrollmentdata?page=2" class="relative inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-500 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-400 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Go to page 2">
+                                        2
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="http://127.0.0.1:8000/enrollmentdata?page=2" rel="next" class="relative inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:z-10 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+
+      </div>
+    </div>
+    <div class="no-margin-center">
+      <button type="submit" id="continue-btn" class="dataset-view continue-btn" disabled>Continue →</button>
+    </div>
+  </div>
+</form>
+
+
+</main>
+
+<!-- Footer Section -->
+<footer id="footer-section" class="bg-gray-900 text-white pt-10 px-6 pb-6">
+    <div class="mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 text-sm">
+        <!-- Commenting out Online Services, Downloads, and Quick Links sections -->
+        <!--
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Online Services</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="hover:text-[var(--maroon)]">PUP SINTA</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">PUP WebMail</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">PUP iApply</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">SIS for Students</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">SIS for Faculty</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Downloads</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="hover:text-[var(--maroon)]">For Students</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">For Faculty and Employees</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-3">Quick Links</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#" class="hover:text-[var(--maroon)]">About PUP</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">Admission Information</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">Campuses</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">Academic Programs</a></li>
+                        <li><a href="#" class="hover:text-[var(--maroon)]">Transparency Seal</a></li>
+                    </ul>
+                </div>
+        -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-3">Keep in Touch</h3>
+            <p class="mb-2"><strong>Phone:</strong> (+63 2) 5335-1PUP (5335-1787) or 5335-1777</p>
+            <p class="mb-2"><strong>Email:</strong> <a href="mailto:inquire@pup.edu.ph" class="hover:text-[var(--maroon)]">inquire@pup.edu.ph</a></p>
+            <p class="mt-2 text-xs text-gray-400">PUPWebSite 10</p>
+        </div>
+    </div>
+    <div class="border-t border-gray-700 mt-8 pt-4 text-center text-xs text-gray-400">
+        <p class="mb-1">Terms of Use | Privacy Statement</p>
+        <p>&copy; 1998–2025 Polytechnic University of the Philippines. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- GOVPH Footer -->
+<!--
+<footer class="bg-black text-white text-sm px-6 py-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="flex items-start gap-3">
+            <img src="http://127.0.0.1:8000/images/b.png" alt="PH Seal" class="w-40 h-50">
+            <div>
+                <h4 class="font-semibold text-white mb-1">Republic of the Philippines</h4>
+                <p>All content is in the public domain unless otherwise stated.</p>
+            </div>
+        </div>
+        <div class="flex items-start gap-3">
+            <img src="http://127.0.0.1:8000/images/image.png" alt="GOVPH Logo" class="w-40 h-45">
+            <div>
+                <h4 class="font-semibold text-white mb-1">About GOVPH</h4>
+                <p>Learn more about the Philippine government, its structure, how government works and the people behind it.</p>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-semibold text-white mb-2">Government Links</h4>
+            <ul class="space-y-1">
+                <li><a href="https://www.officialgazette.gov.ph/" target="_blank" class="hover:text-yellow-400">Official Gazette</a></li>
+                <li><a href="https://data.gov.ph/" target="_blank" class="hover:text-yellow-400">Open Data Portal</a></li>
+                <li><a href="https://op-proper.gov.ph/" target="_blank" class="hover:text-yellow-400">Office of the President</a></li>
+                <li><a href="https://ovp.gov.ph/" target="_blank" class="hover:text-yellow-400">Office of the Vice President</a></li>
+                <li><a href="https://senate.gov.ph/" target="_blank" class="hover:text-yellow-400">Senate of the Philippines</a></li>
+                <li><a href="https://congress.gov.ph/" target="_blank" class="hover:text-yellow-400">House of Representatives</a></li>
+                <li><a href="https://sc.judiciary.gov.ph/" target="_blank" class="hover:text-yellow-400">Supreme Court</a></li>
+                <li><a href="https://ca.judiciary.gov.ph/" target="_blank" class="hover:text-yellow-400">Court of Appeals</a></li>
+                <li><a href="https://sb.judiciary.gov.ph/" target="_blank" class="hover:text-yellow-400">Sandiganbayan</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
+-->
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Ensure checkboxes are restored and logic is attached on every page load and browser navigation (bfcache)
+function restoreDatasetCheckboxesAndLogic() {
+  if (typeof restoreCheckedDatasets === 'function') restoreCheckedDatasets();
+  if (typeof attachDatasetCheckboxLogic === 'function') attachDatasetCheckboxLogic();
+  if (typeof updateSelectedDatasetsSummary === 'function') {
+    updateSelectedDatasetsSummary();
+  }
+}
+document.addEventListener('DOMContentLoaded', restoreDatasetCheckboxesAndLogic);
+window.addEventListener('pageshow', function(event) {
+  restoreDatasetCheckboxesAndLogic();
+});
+
+// --- AJAX filtering and dataset selection scripts (moved into scripts section) ---
+// AJAX-based filtering without page reloads
+let filterTimeout;
+let isLoading = false;
+
+// Current filter state
+let currentFilters = {
+  search: document.getElementById('dataset-search') ? document.getElementById('dataset-search').value : '',
+  school_years: [],
+  semesters: [],
+  campuses: []
+};
+// --- Live Search for Dataset Table ---
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('dataset-search');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  
+  if (searchInput) {
+    // Show/hide clear button based on input value
+    const toggleClearButton = () => {
+      if (clearSearchBtn) {
+        clearSearchBtn.style.display = searchInput.value.trim() ? 'block' : 'none';
+      }
+    };
+    
+    // Initial check
+    toggleClearButton();
+    
+    // Handle input changes
+    searchInput.addEventListener('input', function() {
+      toggleClearButton();
+      clearTimeout(filterTimeout);
+      filterTimeout = setTimeout(function() {
+        currentFilters.search = searchInput.value;
+        applyFiltersAjax(1); // Always go to first page on new search
+      }, 300); // Debounce for 300ms
+    });
+    
+    // Handle clear button click
+    if (clearSearchBtn) {
+      clearSearchBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        currentFilters.search = '';
+        toggleClearButton();
+        applyFiltersAjax(1); // Refresh the table
+      });
+    }
+  }
+});
+
+// Attach change listeners for School Year and Semester filters
+document.addEventListener('DOMContentLoaded', function() {
+  const schoolYearDropdown = document.getElementById('schoolYearDropdown');
+  const semesterDropdown = document.getElementById('semesterDropdown');
+  
+  // Function to update dropdown styling based on selection
+  function updateDropdownStyling(dropdown) {
+    if (dropdown && dropdown.value) {
+      dropdown.classList.add('has-selection');
+    } else if (dropdown) {
+      dropdown.classList.remove('has-selection');
+    }
+  }
+  
+  // Initial styling on page load
+  updateDropdownStyling(schoolYearDropdown);
+  updateDropdownStyling(semesterDropdown);
+  
+  if (schoolYearDropdown) {
+    schoolYearDropdown.addEventListener('change', function() {
+      const selectedValue = this.value;
+      currentFilters.school_years = selectedValue ? [selectedValue] : [];
+      updateDropdownStyling(this);
+      applyFiltersAjax(1); // Always go to first page on filter change
+    });
+  }
+  if (semesterDropdown) {
+    semesterDropdown.addEventListener('change', function() {
+      const selectedValue = this.value;
+      currentFilters.semesters = selectedValue ? [selectedValue] : [];
+      updateDropdownStyling(this);
+      applyFiltersAjax(1);
+    });
+  }
+});
+
+
+// --- Persistent Selection Logic for Table ---
+
+
+// Only clear selections on a true new session (not on reload or AJAX pagination)
+(function() {
+  const ENROLLMENT_SESSION_KEY = 'enrollmentFlowActive';
+  const ref = document.referrer;
+  const isFromEnrollmentFlow = ref.includes('/enrollmentdata/variable') || ref.includes('/enrollmentdata/step3') || ref.includes('/enrollmentdata?page=');
+  if (!isFromEnrollmentFlow && !sessionStorage.getItem(ENROLLMENT_SESSION_KEY)) {
+    // First visit from outside, clear selections and mark session
+    localStorage.removeItem('selectedDatasetIds');
+    sessionStorage.setItem(ENROLLMENT_SESSION_KEY, '1');
+  } else if (isFromEnrollmentFlow) {
+    // Mark as in enrollment flow for reloads/pagination
+    sessionStorage.setItem(ENROLLMENT_SESSION_KEY, '1');
+  }
+
+  // Clear session flag when leaving enrollment flow (e.g., clicking Home or unrelated links)
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = link.getAttribute('href') || '';
+        if (!href.includes('/enrollmentdata')) {
+          sessionStorage.removeItem(ENROLLMENT_SESSION_KEY);
+        }
+      });
+    });
+  });
+})();
+
+// Persistent selection using localStorage
+const DATASET_STORAGE_KEY = 'selectedDatasetIds';
+function loadSelectedDatasetIds() {
+  try {
+    const stored = localStorage.getItem(DATASET_STORAGE_KEY);
+    if (stored) {
+      return new Set(JSON.parse(stored));
+    }
+  } catch (e) {}
+  return new Set();
+}
+function saveSelectedDatasetIds() {
+  try {
+    localStorage.setItem(DATASET_STORAGE_KEY, JSON.stringify(Array.from(selectedDatasetIds)));
+  } catch (e) {}
+}
+let selectedDatasetIds = loadSelectedDatasetIds();
+// Cache for filtered IDs to avoid repeated fetches
+let cachedFilteredIds = [];
+let cachedFiltersKey = '';
+
+function updateDatasetsDisplay(datasetsHtml, paginationHtml) {
+  // Replace table body
+  const tbody = document.getElementById('dataset-table-body');
+  if (tbody) {
+    tbody.innerHTML = datasetsHtml;
+  }
+  // Replace pagination
+  const pagDiv = document.getElementById('dataset-pagination');
+  if (pagDiv) {
+    pagDiv.innerHTML = paginationHtml;
+  }
+  // Always reload selectedDatasetIds from localStorage after AJAX update
+  selectedDatasetIds = loadSelectedDatasetIds();
+  // Restore checked state
+  if (typeof restoreCheckedDatasets === 'function') restoreCheckedDatasets();
+  // Re-attach checkbox logic
+  if (typeof attachDatasetCheckboxLogic === 'function') attachDatasetCheckboxLogic();
+  // Update summary
+  if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+}
+
+function restoreCheckedDatasets() {
+  document.querySelectorAll('input.dataset-checkbox').forEach(cb => {
+    // Always compare as strings
+    cb.checked = selectedDatasetIds.has(String(cb.value));
+  });
+}
+
+function attachDatasetCheckboxLogic() {
+  const selectAll = document.getElementById('select-all-datasets');
+  const selectAllLabel = document.getElementById('select-all-label');
+  const continueBtn = document.getElementById('continue-btn');
+
+  // Helper to get all filtered IDs from backend, with caching
+  function getFiltersKey() {
+    // Create a unique key for the current filter set
+    return JSON.stringify({
+      search: currentFilters.search,
+      school_years: currentFilters.school_years,
+      semesters: currentFilters.semesters,
+      campuses: currentFilters.campuses
+    });
+  }
+
+  async function fetchAllFilteredIds(force = false) {
+    const filtersKey = getFiltersKey();
+    if (!force && filtersKey === cachedFiltersKey && cachedFilteredIds.length > 0) {
+      return cachedFilteredIds;
+    }
+    const params = new URLSearchParams();
+    if (currentFilters.search) params.append('search', currentFilters.search);
+    if (currentFilters.school_years && currentFilters.school_years.length)
+      currentFilters.school_years.forEach(id => params.append('school_years[]', id));
+    if (currentFilters.semesters && currentFilters.semesters.length)
+      currentFilters.semesters.forEach(id => params.append('semesters[]', id));
+    if (currentFilters.campuses && currentFilters.campuses.length)
+      currentFilters.campuses.forEach(id => params.append('campuses[]', id));
+    try {
+      const res = await fetch('/enrollmentdata/all-ids?' + params.toString(), {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      });
+      const data = await res.json();
+      if (data.ids) {
+        cachedFilteredIds = data.ids.map(String);
+        cachedFiltersKey = filtersKey;
+        return cachedFilteredIds;
+      }
+    } catch (e) {}
+    cachedFilteredIds = [];
+    cachedFiltersKey = filtersKey;
+    return [];
+  }
+
+  function updateSelectAllLabel() {
+    if (!selectAllLabel || !selectAll) return;
+    if (selectAll.checked && !selectAll.indeterminate) {
+      selectAllLabel.textContent = 'Unselect All';
+    } else {
+      selectAllLabel.textContent = 'Select All';
+    }
+  }
+
+  async function handleSelectAllChange() {
+    // Use cached filtered IDs for instant response
+    let allIds = cachedFilteredIds;
+    // If cache is empty, fetch and cache
+    if (!allIds || allIds.length === 0) {
+      allIds = await fetchAllFilteredIds();
+    }
+    const allSelected = allIds.length > 0 && allIds.every(id => selectedDatasetIds.has(id));
+    if (!allSelected) {
+      // Select all
+      selectedDatasetIds = new Set(allIds);
+    } else {
+      // Deselect all
+      allIds.forEach(id => selectedDatasetIds.delete(id));
+    }
+    saveSelectedDatasetIds();
+    restoreCheckedDatasets();
+    if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+    updateContinueBtnState();
+    updateSelectAllState(); // Ensure state/label is always correct
+  }
+
+  function updateSelectAllState() {
+    // If all filtered IDs are selected, checked; if some, indeterminate; else, unchecked
+    if (!selectAll) return;
+    // Use cached filtered IDs for instant UI
+    let allIds = cachedFilteredIds;
+    if (!allIds || allIds.length === 0) {
+      // If cache is empty, fetch and cache, then update state
+      fetchAllFilteredIds().then(ids => {
+        const allSelected = ids.length > 0 && ids.every(id => selectedDatasetIds.has(id));
+        const anySelected = ids.some(id => selectedDatasetIds.has(id));
+        selectAll.checked = allSelected;
+        selectAll.indeterminate = !allSelected && anySelected;
+        updateSelectAllLabel();
+      });
+      return;
+    }
+    const allSelected = allIds.length > 0 && allIds.every(id => selectedDatasetIds.has(id));
+    const anySelected = allIds.some(id => selectedDatasetIds.has(id));
+    selectAll.checked = allSelected;
+    selectAll.indeterminate = !allSelected && anySelected;
+    updateSelectAllLabel();
+  }
+
+  if (selectAll) {
+    selectAll.onchange = handleSelectAllChange;
+  }
+
+  function updateContinueBtnState() {
+      const anyChecked = selectedDatasetIds.size > 0;
+      if (continueBtn) {
+        continueBtn.disabled = !anyChecked;
+        if (!anyChecked) {
+          continueBtn.classList.add('disabled');
+        } else {
+          continueBtn.classList.remove('disabled');
+        }
+      }
+  }
+
+  document.querySelectorAll('input.dataset-checkbox').forEach(cb => {
+    cb.addEventListener('change', function() {
+      if (cb.checked) {
+        selectedDatasetIds.add(cb.value);
+      } else {
+        selectedDatasetIds.delete(cb.value);
+      }
+      saveSelectedDatasetIds();
+      // Immediately update Select All state and label after any change
+      updateSelectAllState();
+      updateContinueBtnState();
+      if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+    });
+    // Restore checked state on page load
+    cb.checked = selectedDatasetIds.has(cb.value);
+  });
+  // Always update Select All state and label after attaching logic
+  // Also refresh filtered IDs cache when filters change (search, dropdowns, pagination)
+  setTimeout(() => {
+    fetchAllFilteredIds(true).then(() => {
+      updateSelectAllState();
+    });
+  }, 0);
+  updateContinueBtnState();
+  if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+}
+
+// --- Selected Datasets Summary UI ---
+async function updateSelectedDatasetsSummary() {
+  const summaryDiv = document.getElementById('selected-datasets-summary');
+  const list = document.getElementById('selected-datasets-list');
+  const countSpan = document.getElementById('selected-datasets-count');
+  if (!summaryDiv || !list || !countSpan) return;
+  selectedDatasetIds = loadSelectedDatasetIds();
+  const ids = Array.from(selectedDatasetIds);
+  countSpan.textContent = ids.length;
+  const summaryMsg = document.getElementById('selected-datasets-summary-message');
+  if (summaryMsg) summaryMsg.textContent = '';
+  if (ids.length === 0) {
+    summaryDiv.style.display = 'none';
+    list.innerHTML = '';
+    if (summaryMsg) summaryMsg.textContent = '';
+    return;
+  }
+  // Try to get file names from current page checkboxes, fallback to ID, and batch fetch if needed
+  let fileNames = {};
+  let allOnPage = true;
+  let pageCheckboxes = Array.from(document.querySelectorAll('input.dataset-checkbox'));
+  pageCheckboxes.forEach(cb => {
+    if (cb && cb.value && cb.closest('tr')) {
+      const tds = cb.closest('tr').querySelectorAll('td');
+      if (tds && tds.length >= 5) {
+        fileNames[cb.value] = tds[4].textContent.trim();
+      }
+      if (!selectedDatasetIds.has(cb.value)) allOnPage = false;
+    }
+  });
+
+  // Check if all filtered datasets across all pages are selected
+  let allFilteredSelected = false;
+  let filteredIds = window.cachedFilteredIds || [];
+  if (!filteredIds || filteredIds.length === 0) {
+    // If cache is empty, fetch and cache
+    filteredIds = await (typeof fetchAllFilteredIds === 'function' ? fetchAllFilteredIds() : []);
+  }
+  if (filteredIds && filteredIds.length > 0) {
+    allFilteredSelected = filteredIds.every(id => selectedDatasetIds.has(id));
+  }
+
+  if (allFilteredSelected) {
+    list.innerHTML = '';
+    if (summaryMsg) summaryMsg.textContent = 'All datasets are selected.';
+  } else {
+    // Build list
+    list.innerHTML = '';
+    // Find IDs missing file names
+    const missingIds = ids.filter(id => !fileNames[id]);
+    let batchNames = {};
+    if (missingIds.length > 0) {
+      try {
+        const res = await fetch('/enrollmentdata/dataset-names?ids=' + encodeURIComponent(JSON.stringify(missingIds)), {
+          headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const data = await res.json();
+        if (data && data.names && typeof data.names === 'object') {
+          batchNames = data.names;
+        }
+      } catch (e) {}
+    }
+    ids.forEach(id => {
+      const li = document.createElement('li');
+      li.style.background = '#fff';
+      li.style.border = '1px solid #800000';
+      li.style.color = '#800000';
+      li.style.borderRadius = '5px';
+      li.style.padding = '4px 12px';
+      li.style.fontSize = '0.98em';
+      li.style.display = 'flex';
+      li.style.alignItems = 'center';
+      li.style.gap = '8px';
+      // Create a span for the file name
+      const nameSpan = document.createElement('span');
+      if (fileNames[id]) {
+        nameSpan.textContent = fileNames[id];
+      } else if (batchNames[id]) {
+        nameSpan.textContent = batchNames[id];
+      } else {
+        nameSpan.textContent = 'Unknown file';
+      }
+      li.appendChild(nameSpan);
+      // Add remove button
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = '✕';
+      removeBtn.title = 'Remove';
+      removeBtn.style.background = 'none';
+      removeBtn.style.border = 'none';
+      removeBtn.style.color = '#a03030';
+      removeBtn.style.fontWeight = 'bold';
+      removeBtn.style.cursor = 'pointer';
+      removeBtn.onclick = function() {
+        selectedDatasetIds.delete(id);
+        saveSelectedDatasetIds();
+        updateSelectedDatasetsSummary();
+        restoreCheckedDatasets();
+        attachDatasetCheckboxLogic();
+      };
+      li.appendChild(removeBtn);
+      list.appendChild(li);
+    });
+    if (summaryMsg) summaryMsg.textContent = '';
+  }
+  summaryDiv.style.display = '';
+}
+
+// Clear all selected datasets (attach after DOM is ready)
+document.addEventListener('DOMContentLoaded', function() {
+  const clearBtn = document.getElementById('clear-selected-datasets');
+  if (clearBtn) {
+    clearBtn.onclick = function() {
+      selectedDatasetIds = new Set();
+      saveSelectedDatasetIds();
+      if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+      restoreCheckedDatasets();
+      attachDatasetCheckboxLogic();
+    };
+  }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Restore from previous navigation if needed
+  selectedDatasetIds = loadSelectedDatasetIds();
+  attachDatasetCheckboxLogic();
+  if (typeof updateSelectedDatasetsSummary === 'function') updateSelectedDatasetsSummary();
+  // On form submit, only submit selected dataset IDs (from localStorage)
+  const form = document.getElementById('dataset-select-form');
+  if (form) {
+    form.onsubmit = function() {
+      // Remove all dataset_ids[] inputs
+      form.querySelectorAll('input[name="dataset_ids[]"]').forEach(e => e.remove());
+      // Add hidden inputs for all selected dataset IDs
+      selectedDatasetIds = loadSelectedDatasetIds();
+      selectedDatasetIds.forEach(id => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'dataset_ids[]';
+        input.value = id;
+        form.appendChild(input);
+      });
+      return true;
+    };
+  }
+});
+
+// Update browser URL without page reload
+function updateBrowserURL() {
+  const url = new URL(window.location.href);
+  
+  // Clear existing filter parameters
+  url.searchParams.delete('school_years[]');
+  url.searchParams.delete('semesters[]');
+  url.searchParams.delete('campuses[]');
+
+  // Add search parameter
+  if (currentFilters.search) {
+    url.searchParams.set('search', currentFilters.search);
+  } else {
+    url.searchParams.delete('search');
+  }
+
+  // Add filter parameters
+  currentFilters.school_years.forEach(yearId => {
+    url.searchParams.append('school_years[]', yearId);
+  });
+  currentFilters.semesters.forEach(semesterId => {
+    url.searchParams.append('semesters[]', semesterId);
+  });
+  currentFilters.campuses.forEach(campusId => {
+    url.searchParams.append('campuses[]', campusId);
+  });
+
+  // Update browser history
+  window.history.replaceState({}, '', url.toString());
+}
+
+// Show loading state
+function showLoadingState() {
+  const filterSection = document.querySelector('.filter-section');
+  const datasetGrid = document.getElementById('datasetGrid');
+  
+  if (filterSection) {
+    filterSection.classList.add('filter-loading');
+  }
+  
+  if (datasetGrid) {
+    datasetGrid.style.opacity = '0.6';
+    datasetGrid.style.pointerEvents = 'none';
+  }
+}
+
+// Hide loading state
+function hideLoadingState() {
+  const filterSection = document.querySelector('.filter-section');
+  const datasetGrid = document.getElementById('datasetGrid');
+  
+  if (filterSection) {
+    filterSection.classList.remove('filter-loading');
+  }
+  
+  if (datasetGrid) {
+    datasetGrid.style.opacity = '1';
+    datasetGrid.style.pointerEvents = 'auto';
+  }
+}
+
+// Reset all filters
+function resetFilters() {
+  // Reset dropdowns
+  const sy = document.getElementById('schoolYearDropdown'); if (sy) sy.value = '';
+  const sm = document.getElementById('semesterDropdown'); if (sm) sm.value = '';
+  const cu = document.getElementById('campusDropdown'); if (cu) cu.value = '';
+  currentFilters.school_years = [];
+  currentFilters.semesters = [];
+  currentFilters.campuses = [];
+  if (typeof applyFiltersAjax === 'function') applyFiltersAjax();
+}
+
+// Utility function to format dates
+function formatDate(dateString) {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', { 
+    year: 'numeric', 
+    month: 'short', 
+    day: 'numeric' 
+  });
+}
+
+// Initialize page functionality
+document.addEventListener('DOMContentLoaded', function() {
+  // Handle search form submission
+  const searchForm = document.getElementById('searchForm');
+  if (searchForm) {
+    searchForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const searchInput = this.querySelector('input[name="search"]');
+      currentFilters.search = searchInput.value;
+      if (typeof applyFiltersAjax === 'function') applyFiltersAjax();
+    });
+  }
+  console.log('AJAX filter functionality initialized');
+});
+
+// Pagination functions
+function updatePagination(pagination) {
+  const paginationContainer = document.querySelector('.d-flex.justify-content-center.mt-4');
+  if (!paginationContainer) return;
+  
+  if (pagination.total === 0) {
+    paginationContainer.innerHTML = '';
+    return;
+  }
+  
+  let paginationHtml = '<nav aria-label="Page navigation"><ul class="pagination">';
+  
+  // Previous page button
+  if (pagination.prev_page_url) {
+    paginationHtml += `<li class="page-item">
+      <a class="page-link" href="javascript:void(0)" onclick="loadPage(${pagination.current_page - 1})" aria-label="Previous">
+        <span aria-hidden="true">&laquo;</span>
+      </a>
+    </li>`;
+  } else {
+    paginationHtml += `<li class="page-item disabled">
+      <span class="page-link">&laquo;</span>
+    </li>`;
+  }
+  
+  // Page numbers
+  const startPage = Math.max(1, pagination.current_page - 2);
+  const endPage = Math.min(pagination.last_page, pagination.current_page + 2);
+  
+  if (startPage > 1) {
+    paginationHtml += `<li class="page-item">
+      <a class="page-link" href="javascript:void(0)" onclick="loadPage(1)">1</a>
+    </li>`;
+    if (startPage > 2) {
+      paginationHtml += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+    }
+  }
+  
+  for (let i = startPage; i <= endPage; i++) {
+    if (i === pagination.current_page) {
+      paginationHtml += `<li class="page-item active">
+        <span class="page-link">${i}</span>
+      </li>`;
+    } else {
+      paginationHtml += `<li class="page-item">
+        <a class="page-link" href="javascript:void(0)" onclick="loadPage(${i})">${i}</a>
+      </li>`;
+    }
+  }
+  
+  if (endPage < pagination.last_page) {
+    if (endPage < pagination.last_page - 1) {
+      paginationHtml += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+    }
+    paginationHtml += `<li class="page-item">
+      <a class="page-link" href="javascript:void(0)" onclick="loadPage(${pagination.last_page})">${pagination.last_page}</a>
+    </li>`;
+  }
+  
+  // Next page button
+  if (pagination.next_page_url) {
+    paginationHtml += `<li class="page-item">
+      <a class="page-link" href="javascript:void(0)" onclick="loadPage(${pagination.current_page + 1})" aria-label="Next">
+        <span aria-hidden="true">&raquo;</span>
+      </a>
+    </li>`;
+  } else {
+    paginationHtml += `<li class="page-item disabled">
+      <span class="page-link">&raquo;</span>
+    </li>`;
+  }
+  
+  paginationHtml += '</ul></nav>';
+  paginationContainer.innerHTML = paginationHtml;
+}
+
+// Load specific page
+function loadPage(page) {
+  if (typeof applyFiltersAjax === 'function') applyFiltersAjax(page);
+}
+
+// Ensure search input stays in sync with filter state after AJAX update
+function syncSearchInput() {
+  const searchInput = document.getElementById('dataset-search');
+  if (searchInput) {
+    searchInput.value = currentFilters.search || '';
+  }
+}
+
+// Patch applyFiltersAjax to call syncSearchInput after update (if not already)
+// If applyFiltersAjax is defined elsewhere, ensure it calls syncSearchInput after updating DOM
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+﻿Invoke-WebRequest : The underlying connection was closed: The connection was closed unexpectedly.
+At line:1 char:1
++ Invoke-WebRequest -Uri 'http://localhost:8000/admin/debug-import' -Us ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebR 
+   equest], WebException
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequ 
+   estCommand
+ 
